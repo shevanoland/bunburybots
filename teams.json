@@ -1,0 +1,71 @@
+{
+  "_about": "Bunbury Field — teams and bucket list stadiums. Location rules live in ../bunbury-config.json.",
+
+  "core_teams": [
+    {
+      "name": "Seattle Mariners",
+      "league": "MLB",
+      "home_venue": "T-Mobile Park",
+      "home_city": "Seattle",
+      "home_state": "WA",
+      "api_team_id": "136",
+      "tags": ["HOME TURF", "BUCKET LIST"]
+    },
+    {
+      "name": "Seattle Kraken",
+      "league": "NHL",
+      "home_venue": "Climate Pledge Arena",
+      "home_city": "Seattle",
+      "home_state": "WA",
+      "tags": ["HOME TURF"]
+    },
+    {
+      "name": "Seattle Seahawks",
+      "league": "NFL",
+      "home_venue": "Lumen Field",
+      "home_city": "Seattle",
+      "home_state": "WA",
+      "tags": ["HOME TURF"]
+    },
+    {
+      "name": "Seattle SuperSonics",
+      "league": "NBA",
+      "status": "WATCHLIST",
+      "note": "No active franchise. Monitor for official NBA expansion/relocation announcements only.",
+      "tags": []
+    }
+  ],
+
+  "bucket_list_stadiums": [
+    { "name": "T-Mobile Park",          "team": "Seattle Mariners",       "city": "Seattle",     "state": "WA" },
+    { "name": "Lumen Field",            "team": "Seattle Seahawks",       "city": "Seattle",     "state": "WA" },
+    { "name": "Oracle Park",            "team": "SF Giants",              "city": "San Francisco","state": "CA" },
+    { "name": "Petco Park",             "team": "San Diego Padres",       "city": "San Diego",   "state": "CA" },
+    { "name": "Chase Field",            "team": "Arizona Diamondbacks",   "city": "Phoenix",     "state": "AZ" },
+    { "name": "Crypto.com Arena",       "team": "LA Kings / Lakers",      "city": "Los Angeles", "state": "CA" },
+    { "name": "T-Mobile Arena",         "team": "Vegas Golden Knights",   "city": "Las Vegas",   "state": "NV" },
+    { "name": "Capital One Arena",      "team": "Washington Capitals",    "city": "Washington",  "state": "DC" }
+  ],
+
+  "minor_league_by_city": [
+    { "name": "Tacoma Rainiers",        "league": "MiLB — Triple-A",      "city": "Tacoma",      "state": "WA",  "affiliate": "Seattle Mariners" },
+    { "name": "Spokane Indians",        "league": "MiLB — High-A",        "city": "Spokane",     "state": "WA",  "affiliate": "Colorado Rockies" },
+    { "name": "Everett AquaSox",        "league": "MiLB — Single-A",      "city": "Everett",     "state": "WA",  "affiliate": "Seattle Mariners" },
+    { "name": "Reno Aces",             "league": "MiLB — Triple-A",      "city": "Reno",        "state": "NV",  "note": "Close to Vegas" },
+    { "name": "Las Vegas Aviators",    "league": "MiLB — Triple-A",      "city": "Las Vegas",   "state": "NV",  "affiliate": "Oakland Athletics" },
+    { "name": "Salt Lake Bees",        "league": "MiLB — Triple-A",      "city": "Salt Lake City","state": "UT", "affiliate": "LA Angels" },
+    { "name": "Albuquerque Isotopes",  "league": "MiLB — Triple-A",      "city": "Albuquerque", "state": "NM",  "affiliate": "Colorado Rockies" },
+    { "name": "El Paso Chihuahuas",    "league": "MiLB — Triple-A",      "city": "El Paso",     "state": "TX",  "affiliate": "San Diego Padres" },
+    { "name": "Oklahoma City Baseball","league": "MiLB — Triple-A",      "city": "Oklahoma City","state": "OK",  "note": "Near casino circuit" },
+    { "name": "Norfolk Tides",         "league": "MiLB — Triple-A",      "city": "Norfolk",     "state": "VA",  "note": "Near DC/Baltimore" },
+    { "name": "Bowie Baysox",          "league": "MiLB — Double-A",      "city": "Bowie",       "state": "MD",  "note": "Near Baltimore" },
+    { "name": "Inland Empire 66ers",   "league": "MiLB — Single-A",      "city": "San Bernardino","state": "CA","note": "Near LA/casino corridor" }
+  ],
+
+  "sonics_watch": {
+    "status": "monitoring",
+    "trigger": "Any official NBA statement on Seattle expansion or franchise relocation",
+    "alert_type": "immediate — do not wait for nightly scan",
+    "sources": ["nba.com/news", "ESPN NBA", "Seattle Times sports"]
+  }
+}

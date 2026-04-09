@@ -1,0 +1,33 @@
+{
+  "bands": [
+    { "display": "The Human League", "bandsintown_slug": "the-human-league", "ticketmaster_query": "The Human League" },
+    { "display": "Thomas Dolby", "bandsintown_slug": "thomas-dolby", "ticketmaster_query": "Thomas Dolby" },
+    { "display": "Howard Jones", "bandsintown_slug": "howard-jones", "ticketmaster_query": "Howard Jones" },
+    { "display": "Psychedelic Furs", "bandsintown_slug": "the-psychedelic-furs", "ticketmaster_query": "Psychedelic Furs" },
+    { "display": "Kim Wilde", "bandsintown_slug": "kim-wilde", "ticketmaster_query": "Kim Wilde" },
+    { "display": "The B-52s", "bandsintown_slug": "the-b-52s", "ticketmaster_query": "B-52s" },
+    { "display": "Adam Ant", "bandsintown_slug": "adam-ant", "ticketmaster_query": "Adam Ant" },
+    { "display": "Squeeze", "bandsintown_slug": "squeeze", "ticketmaster_query": "Squeeze" },
+    { "display": "Madness", "bandsintown_slug": "madness", "ticketmaster_query": "Madness" },
+    { "display": "Halestorm", "bandsintown_slug": "halestorm", "ticketmaster_query": "Halestorm" },
+    { "display": "A Flock of Seagulls", "bandsintown_slug": "a-flock-of-seagulls", "ticketmaster_query": "A Flock of Seagulls" },
+    { "display": "Bret Michaels", "bandsintown_slug": "bret-michaels", "ticketmaster_query": "Bret Michaels" },
+    { "display": "Cage the Elephant", "bandsintown_slug": "cage-the-elephant", "ticketmaster_query": "Cage the Elephant" },
+    { "display": "Tom Keifer", "bandsintown_slug": "tom-keifer", "ticketmaster_query": "Tom Keifer" },
+    { "display": "Depeche Mode", "bandsintown_slug": "depeche-mode", "ticketmaster_query": "Depeche Mode" },
+    { "display": "Devo", "bandsintown_slug": "devo", "ticketmaster_query": "Devo" },
+    { "display": "Foreigner", "bandsintown_slug": "foreigner", "ticketmaster_query": "Foreigner" },
+    { "display": "Def Leppard", "bandsintown_slug": "def-leppard", "ticketmaster_query": "Def Leppard" },
+    { "display": "Green Day", "bandsintown_slug": "green-day", "ticketmaster_query": "Green Day" },
+    { "display": "Simple Minds", "bandsintown_slug": "simple-minds", "ticketmaster_query": "Simple Minds" },
+    { "display": "Sting", "bandsintown_slug": "sting", "ticketmaster_query": "Sting" },
+    { "display": "Animotion", "bandsintown_slug": "animotion", "ticketmaster_query": "Animotion" },
+    { "display": "The Thompson Twins", "bandsintown_slug": "thompson-twins", "ticketmaster_query": "Thompson Twins" },
+    { "display": "Billy Joel", "bandsintown_slug": "billy-joel", "ticketmaster_query": "Billy Joel" },
+    { "display": "Eagles", "bandsintown_slug": "eagles", "ticketmaster_query": "Eagles" },
+    { "display": "The Cure", "bandsintown_slug": "the-cure", "ticketmaster_query": "The Cure" },
+    { "display": "Duran Duran", "bandsintown_slug": "duran-duran", "ticketmaster_query": "Duran Duran" },
+    { "display": "Rush", "bandsintown_slug": "rush", "ticketmaster_query": "Rush" },
+    { "display": "Echo and the Bunnymen", "bandsintown_slug": "echo-and-the-bunnymen", "ticketmaster_query": "Echo and the Bunnymen" }
+  ]
+}

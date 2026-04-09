@@ -1,0 +1,195 @@
+{
+  "_about": "Bunbury Concerts venue data. Location/travel rules live in ../bunbury-config.json.",
+  "bucket_list_venues": [
+    {
+      "name": "Gorge Amphitheatre",
+      "city": "George",
+      "state": "WA",
+      "tags": [
+        "HOME TURF",
+        "BUCKET LIST"
+      ]
+    },
+    {
+      "name": "White River Amphitheatre",
+      "city": "Auburn",
+      "state": "WA",
+      "tags": [
+        "HOME TURF",
+        "BUCKET LIST"
+      ]
+    },
+    {
+      "name": "Chateau Ste. Michelle Winery",
+      "city": "Woodinville",
+      "state": "WA",
+      "tags": [
+        "HOME TURF",
+        "BUCKET LIST"
+      ]
+    },
+    {
+      "name": "Red Rocks Amphitheatre",
+      "city": "Morrison",
+      "state": "CO",
+      "tags": [
+        "BUCKET LIST"
+      ]
+    }
+  ],
+  "casino_venues": [
+    {
+      "name": "Snoqualmie Casino",
+      "city": "Snoqualmie",
+      "state": "WA",
+      "events_url": "https://www.snocasino.com/entertainment/concerts-events",
+      "tags": [
+        "CASINO",
+        "HOME TURF"
+      ]
+    },
+    {
+      "name": "Tulalip Resort Casino",
+      "city": "Tulalip",
+      "state": "WA",
+      "events_url": "https://www.tulalipresort.com/entertainment/",
+      "tags": [
+        "CASINO",
+        "HOME TURF"
+      ]
+    },
+    {
+      "name": "ilani Casino Resort",
+      "city": "Ridgefield",
+      "state": "WA",
+      "events_url": "https://www.ilani.com/entertainment/",
+      "tags": [
+        "CASINO",
+        "HOME TURF"
+      ]
+    },
+    {
+      "name": "Coeur d'Alene Casino",
+      "city": "Worley",
+      "state": "ID",
+      "events_url": "https://cdacasino.com/entertainment/",
+      "tags": [
+        "CASINO",
+        "FAMILY/FRIENDS"
+      ]
+    },
+    {
+      "name": "Spirit Mountain Casino",
+      "city": "Grand Ronde",
+      "state": "OR",
+      "events_url": "https://spiritmountain.com/entertainment",
+      "tags": [
+        "CASINO"
+      ]
+    },
+    {
+      "name": "Talking Stick Resort",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "events_url": "https://www.talkingstickresort.com/entertainment/",
+      "tags": [
+        "CASINO",
+        "FAMILY/FRIENDS"
+      ]
+    },
+    {
+      "name": "Wild Horse Pass Hotel & Casino",
+      "city": "Chandler",
+      "state": "AZ",
+      "events_url": "https://www.wingilariver.com/entertainment/",
+      "tags": [
+        "CASINO",
+        "FAMILY/FRIENDS"
+      ]
+    },
+    {
+      "name": "Pechanga Resort Casino",
+      "city": "Temecula",
+      "state": "CA",
+      "events_url": "https://www.pechanga.com/entertainment/events",
+      "tags": [
+        "CASINO"
+      ]
+    },
+    {
+      "name": "Agua Caliente Casino",
+      "city": "Rancho Mirage",
+      "state": "CA",
+      "events_url": "https://www.aguacalientecasinos.com/entertainment/",
+      "tags": [
+        "CASINO"
+      ]
+    },
+    {
+      "name": "Morongo Casino Resort",
+      "city": "Cabazon",
+      "state": "CA",
+      "events_url": "https://www.morongocasinoresort.com/entertainment/",
+      "tags": [
+        "CASINO"
+      ]
+    },
+    {
+      "name": "WinStar World Casino",
+      "city": "Thackerville",
+      "state": "OK",
+      "events_url": "https://www.winstarworldcasino.com/entertainment/",
+      "tags": [
+        "CASINO"
+      ]
+    },
+    {
+      "name": "Hard Rock Live (Hollywood FL)",
+      "city": "Hollywood",
+      "state": "FL",
+      "events_url": "https://hardrock.com/live-entertainment/",
+      "tags": [
+        "CASINO"
+      ]
+    },
+    {
+      "name": "MGM Grand Garden Arena",
+      "city": "Las Vegas",
+      "state": "NV",
+      "events_url": "https://mgmgrand.mgmresorts.com/en/entertainment.html",
+      "tags": [
+        "CASINO",
+        "FAMILY/FRIENDS"
+      ]
+    },
+    {
+      "name": "Venetian Resort Las Vegas",
+      "city": "Las Vegas",
+      "state": "NV",
+      "events_url": "https://www.venetianlasvegas.com/entertainment.html",
+      "tags": [
+        "CASINO",
+        "FAMILY/FRIENDS"
+      ]
+    }
+  ],
+  "festival_watchlist": [
+    {
+      "name": "Totally Tubular Festival",
+      "typical_location": "Kentucky",
+      "genre": "80s",
+      "search_terms": [
+        "Totally Tubular Festival"
+      ]
+    },
+    {
+      "name": "80s in the Park / California 80s Fests",
+      "typical_location": "California",
+      "genre": "80s new wave",
+      "search_terms": [
+        "80s festival California",
+        "new wave festival"
+      ]
+    }
+  ]
+}

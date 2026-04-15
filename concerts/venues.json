@@ -1,0 +1,128 @@
+{
+  "bucket_list_venues": [
+    {
+      "name": "Gorge Amphitheatre",
+      "city": "George",
+      "state": "WA",
+      "tags": ["bucket_list", "pnw"]
+    },
+    {
+      "name": "White River Amphitheatre",
+      "city": "Auburn",
+      "state": "WA",
+      "tags": ["bucket_list", "pnw"]
+    },
+    {
+      "name": "Chateau Ste. Michelle",
+      "city": "Woodinville",
+      "state": "WA",
+      "tags": ["bucket_list", "pnw"]
+    },
+    {
+      "name": "Red Rocks Amphitheatre",
+      "city": "Morrison",
+      "state": "CO",
+      "tags": ["bucket_list"]
+    }
+  ],
+  "priority_casino_venues": [
+    {
+      "name": "Snoqualmie Casino",
+      "city": "Snoqualmie",
+      "state": "WA",
+      "tags": ["casino", "pnw"],
+      "events_url": "https://www.snocasino.com/entertainment/concerts-events"
+    },
+    {
+      "name": "Tulalip Resort Casino",
+      "city": "Tulalip",
+      "state": "WA",
+      "tags": ["casino", "pnw"],
+      "events_url": "https://www.tulalipresort.com/entertainment/"
+    },
+    {
+      "name": "ilani",
+      "city": "Ridgefield",
+      "state": "WA",
+      "tags": ["casino", "pnw"],
+      "events_url": "https://www.ilani.com/entertainment/"
+    },
+    {
+      "name": "Coeur d'Alene Casino",
+      "city": "Worley",
+      "state": "ID",
+      "tags": ["casino", "family_city"],
+      "events_url": "https://cdacasino.com/entertainment/"
+    },
+    {
+      "name": "Spirit Mountain",
+      "city": "Grand Ronde",
+      "state": "OR",
+      "tags": ["casino"],
+      "events_url": "https://spiritmountain.com/entertainment"
+    },
+    {
+      "name": "Talking Stick Resort",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "tags": ["casino", "family_city"],
+      "events_url": "https://www.talkingstickresort.com/entertainment/"
+    },
+    {
+      "name": "Wild Horse Pass",
+      "city": "Chandler",
+      "state": "AZ",
+      "tags": ["casino", "family_city"],
+      "events_url": "https://www.wingilariver.com/entertainment/"
+    },
+    {
+      "name": "Pechanga",
+      "city": "Temecula",
+      "state": "CA",
+      "tags": ["casino"],
+      "events_url": "https://www.pechanga.com/entertainment/events"
+    },
+    {
+      "name": "Agua Caliente",
+      "city": "Rancho Mirage",
+      "state": "CA",
+      "tags": ["casino"],
+      "events_url": "https://www.aguacalientecasinos.com/entertainment/"
+    },
+    {
+      "name": "Morongo",
+      "city": "Cabazon",
+      "state": "CA",
+      "tags": ["casino"],
+      "events_url": "https://www.morongocasinoresort.com/entertainment/"
+    },
+    {
+      "name": "WinStar",
+      "city": "Thackerville",
+      "state": "OK",
+      "tags": ["casino"],
+      "events_url": "https://www.winstarworldcasino.com/entertainment/"
+    },
+    {
+      "name": "Hard Rock Hollywood",
+      "city": "Hollywood",
+      "state": "FL",
+      "tags": ["casino"],
+      "events_url": "https://hardrock.com/live-entertainment/"
+    },
+    {
+      "name": "MGM Grand Las Vegas",
+      "city": "Las Vegas",
+      "state": "NV",
+      "tags": ["casino", "family_city"],
+      "events_url": "https://mgmgrand.mgmresorts.com/en/entertainment.html"
+    },
+    {
+      "name": "Venetian Las Vegas",
+      "city": "Las Vegas",
+      "state": "NV",
+      "tags": ["casino", "family_city"],
+      "events_url": "https://www.venetianlasvegas.com/entertainment.html"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "project_name": "Bunbury Agents",
+  "agent_name": "Bunbury Concerts",
+  "version": "v1",
+  "delivery": {
+    "default_channel": "telegram",
+    "supported_channels": ["telegram", "text"],
+    "result_style": "one_line_per_show"
+  },
+  "search_modes": {
+    "scheduled_scan": true,
+    "weekend_mode": true,
+    "madrid_rule": true
+  },
+  "reply_prompt": "Reply with a band name for ticket links.",
+  "verification": {
+    "flag_unverified_dates": true,
+    "flag_symbol": "⚠️"
+  }
+}

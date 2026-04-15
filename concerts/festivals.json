@@ -1,0 +1,22 @@
+{
+  "festival_watchlist": [
+    {
+      "name": "Totally Tubular Festival",
+      "state": "KY",
+      "tags": ["festival"],
+      "aliases": ["Totally Tubular"]
+    },
+    {
+      "name": "Cruel World Festival",
+      "state": "CA",
+      "tags": ["festival", "80s"],
+      "aliases": []
+    },
+    {
+      "name": "Just Like Heaven Festival",
+      "state": "CA",
+      "tags": ["festival", "80s", "alt"],
+      "aliases": []
+    }
+  ]
+}

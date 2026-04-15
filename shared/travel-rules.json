@@ -1,0 +1,25 @@
+{
+  "scope": ["US", "CA"],
+  "direct_flights_only": true,
+  "direct_flight_airport": "SEA",
+  "direct_flight_cities": [
+    "Phoenix",
+    "Scottsdale",
+    "Tempe",
+    "Mesa",
+    "Washington",
+    "Baltimore",
+    "Los Angeles",
+    "Las Vegas"
+  ],
+  "road_trip_radius_miles": 300,
+  "scan_window_days": {
+    "min": 30,
+    "max": 120
+  },
+  "weekend_mode_window_days": 3,
+  "madrid_rule": {
+    "enabled": true,
+    "mode": "one_time_international_search"
+  }
+}

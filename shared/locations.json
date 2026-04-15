@@ -1,0 +1,31 @@
+{
+  "home_base": {
+    "city": "Seattle",
+    "state": "WA",
+    "airport": "SEA",
+    "lat": 47.6062,
+    "lon": -122.3321
+  },
+  "family_friend_cities": [
+    { "city": "Phoenix", "state": "AZ" },
+    { "city": "Scottsdale", "state": "AZ" },
+    { "city": "Tempe", "state": "AZ" },
+    { "city": "Mesa", "state": "AZ" },
+    { "city": "Washington", "state": "DC" },
+    { "city": "Baltimore", "state": "MD" },
+    { "city": "Los Angeles", "state": "CA" },
+    { "city": "Las Vegas", "state": "NV" },
+    { "city": "Spokane", "state": "WA" },
+    { "city": "Yakima", "state": "WA" },
+    { "city": "Coeur d'Alene", "state": "ID" },
+    { "city": "Post Falls", "state": "ID" }
+  ],
+  "home_turf_regions": [
+    "Seattle",
+    "Spokane",
+    "Yakima",
+    "Woodinville",
+    "Auburn",
+    "George"
+  ]
+}

@@ -1,6 +1,7 @@
 import re
 from html import unescape
 from typing import Dict, List
+from urllib.parse import urljoin
 from urllib.request import Request, urlopen
 
 from models import Event
@@ -8,7 +9,7 @@ from models import Event
 USER_AGENT = "Mozilla/5.0 (compatible; BunburyConcerts/0.1)"
 REQUEST_TIMEOUT_SECONDS = 10
 DOWNGRADE_TERMS = ["tribute", "cover", "salute", "celebrates", "a night of", "the music of"]
-DISQUALIFYING_TERMS = ["presents", "vs."]
+DISQUALIFYING_TERMS = ["presents", "vs."] + DOWNGRADE_TERMS
 SHORT_NAME_BANDS = {"sting", "yes"}
 STRUCTURED_CLASS_HINTS = ["event", "title", "show", "entertainment", "headline"]
 CONTAINER_HINTS = ["event", "entertainment"]
@@ -26,6 +27,12 @@ FALLBACK_CONTAINER_PATTERN = re.compile(
 )
 INNER_TEXT_PATTERN = re.compile(r"<(li|p)\b[^>]*>(.*?)</\1>", re.IGNORECASE | re.DOTALL)
 NEXT_P_TAG_PATTERN = re.compile(r"<p\b[^>]*>(.*?)</p>", re.IGNORECASE | re.DOTALL)
+HREF_PATTERN = re.compile(r'href=["\']([^"\']+)["\']', re.IGNORECASE)
+EVENT_HREF_PATTERN = re.compile(r'href=["\']([^"\']+/agua-event/[^"\']+)["\']', re.IGNORECASE)
+AGUA_CARD_PATTERN = re.compile(
+    r'<div class="wp-block-toolset-blocks-container tb-container flex-column ag-shadow-hover"[^>]*>(.*?)</div>\s*</div>\s*</div>',
+    re.IGNORECASE | re.DOTALL,
+)
 DATE_PATTERN = re.compile(
     r"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)?\s*(?:,\s*)?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(?:,\s*\d{4})?\b|\b\d{1,2}/\d{1,2}/\d{2,4}\b|\b\d{4}-\d{2}-\d{2}\b",
     re.IGNORECASE,
@@ -70,7 +77,7 @@ def _extract_sibling_p_date(html: str, end_pos: int) -> str | None:
     return None
 
 
-def _extract_structured_titles(html: str) -> List[Dict[str, str]]:
+def _extract_structured_titles(html: str, base_url: str) -> List[Dict[str, str]]:
     titles: List[Dict[str, str]] = []
     seen = set()
 
@@ -78,30 +85,74 @@ def _extract_structured_titles(html: str) -> List[Dict[str, str]]:
         cleaned = _clean_html_fragment(text)
         if not (5 <= len(cleaned) <= 200):
             return
-        if cleaned in seen:
+        entry_key = (cleaned, nearby_html[:200])
+        if entry_key in seen:
             return
-        seen.add(cleaned)
+        seen.add(entry_key)
         entry: Dict[str, str] = {"title": cleaned}
         nearby_date = _extract_nearby_date(nearby_html)
         if nearby_date:
             entry["raw_date_text"] = nearby_date
+        href_match = None
+        event_href_matches = list(EVENT_HREF_PATTERN.finditer(nearby_html))
+        if event_href_matches:
+            href_match = event_href_matches[-1]
+        else:
+            href_matches = list(HREF_PATTERN.finditer(nearby_html))
+            if href_matches:
+                href_match = href_matches[-1]
+        if href_match:
+            entry["source_url"] = urljoin(base_url, href_match.group(1))
         titles.append(entry)
 
     for match in TITLE_TAG_PATTERN.finditer(html):
         start, end = match.span()
-        nearby_html = html[max(0, start - 250): min(len(html), end + 250)]
+        nearby_html = html[max(0, start - 2500): min(len(html), end + 500)]
         sibling_date = _extract_sibling_p_date(html, end)
         add_entry(match.group(2), sibling_date or nearby_html)
 
     for match in CLASS_TAG_PATTERN.finditer(html):
         start, end = match.span()
-        nearby_html = html[max(0, start - 250): min(len(html), end + 250)]
+        nearby_html = html[max(0, start - 2500): min(len(html), end + 500)]
         add_entry(match.group(2), nearby_html)
 
     for container_match in FALLBACK_CONTAINER_PATTERN.finditer(html):
         container_html = container_match.group(2)
         for inner_match in INNER_TEXT_PATTERN.finditer(container_html):
             add_entry(inner_match.group(2), container_html)
+
+    return titles
+
+
+def _extract_agua_caliente_cards(html: str, base_url: str) -> List[Dict[str, str]]:
+    titles: List[Dict[str, str]] = []
+    seen = set()
+
+    for match in AGUA_CARD_PATTERN.finditer(html):
+        card_html = match.group(1)
+        href_match = EVENT_HREF_PATTERN.search(card_html)
+        if not href_match:
+            continue
+
+        title_match = re.search(r'alt=["\']([^"\']+)["\']', card_html, re.IGNORECASE)
+        if not title_match:
+            title_match = re.search(r'<h[2-4]\b[^>]*>(.*?)</h[2-4]>', card_html, re.IGNORECASE | re.DOTALL)
+        if not title_match:
+            continue
+
+        title = _clean_html_fragment(title_match.group(1))
+        if not title or title in seen:
+            continue
+        seen.add(title)
+
+        entry: Dict[str, str] = {
+            "title": title,
+            "source_url": urljoin(base_url, href_match.group(1)),
+        }
+        nearby_date = _extract_nearby_date(card_html)
+        if nearby_date:
+            entry["raw_date_text"] = nearby_date
+        titles.append(entry)
 
     return titles
 
@@ -135,7 +186,7 @@ def scrape_venue(venue: Dict, watched_bands: List[str]) -> List[Event]:
         return []
 
     html = fetch_page(url)
-    entries = _extract_structured_titles(html)
+    entries = _extract_agua_caliente_cards(html, url) if "aguacalientecasinos.com" in url else _extract_structured_titles(html, url)
     band_lookup = {band.lower(): band for band in watched_bands}
     found: List[Event] = []
 
@@ -144,16 +195,11 @@ def scrape_venue(venue: Dict, watched_bands: List[str]) -> List[Event]:
         if not title or _is_disqualified_title(title):
             continue
 
-        downgraded = _is_downgraded_title(title)
         raw_date_text = entry.get("raw_date_text")
+        source_url = entry.get("source_url") or url
 
         for _, canonical_band in band_lookup.items():
             if _band_matches_title(title, canonical_band):
-                if (
-                    canonical_band == "Duran Duran"
-                    and venue.get("name", "").lower() == "agua caliente"
-                ):
-                    print(f"DEBUG_DURAN_DURAN_AGUA_CALIENTE_TITLE: {title}")
                 event = Event(
                     band_name=canonical_band,
                     event_title=title,
@@ -163,13 +209,11 @@ def scrape_venue(venue: Dict, watched_bands: List[str]) -> List[Event]:
                     country="US",
                     raw_date_text=raw_date_text,
                     source="casino_scraper",
-                    source_url=url,
-                    confidence=0.4 if downgraded else 0.55,
+                    source_url=source_url,
+                    confidence=0.55,
                     is_casino=True,
                     needs_verification=True,
                 )
-                if downgraded:
-                    event.tags.append("🎭")
                 found.append(event)
                 break
     return found

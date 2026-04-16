@@ -63,13 +63,14 @@ def normalize_date(raw: Optional[str], fallback_year: Optional[int] = None) -> T
         return None, 0.0
 
     fallback_year = fallback_year or datetime.now().year
-    raw = raw.strip().replace(",", "")
+    raw = raw.replace(",", " ").strip()
+    raw = re.sub(r"\s+", " ", raw)
 
     for pattern, fmt in _DATE_PATTERNS:
         match = re.search(pattern, raw, re.IGNORECASE)
         if not match:
             continue
-        text = match.group(0).replace(",", "")
+        text = re.sub(r"\s+", " ", match.group(0).replace(",", " ")).strip()
         try:
             dt = datetime.strptime(text, fmt)
             if dt.year == 1900:
@@ -103,6 +104,10 @@ def normalize_event(event: Event) -> Event:
     if event.event_date and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", event.event_date):
         iso, conf = normalize_date(event.event_date)
         event.raw_date_text = event.raw_date_text or event.event_date
+        event.event_date = iso
+        event.confidence = min(event.confidence, conf) if conf else event.confidence
+    elif not event.event_date and event.raw_date_text:
+        iso, conf = normalize_date(event.raw_date_text)
         event.event_date = iso
         event.confidence = min(event.confidence, conf) if conf else event.confidence
 
